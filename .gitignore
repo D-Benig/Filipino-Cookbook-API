@@ -1,0 +1,10 @@
+# Ignore Composer vendor folder
+vendor/
+
+# Ignore local environment or configuration files
+.env
+config.local.php
+
+# Ignore OS system files
+.DS_Store
+Thumbs.db
