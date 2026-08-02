@@ -585,7 +585,7 @@ POST http://localhost/filipino-cookbook-api/public/api/foods
 ```
 ---
 
-# 10. HTTP Status Codes
+## 10. HTTP Status Codes
 
 | Status Code | Meaning |
 |--------------|---------|
@@ -628,7 +628,7 @@ Capture Screenshots showing:
 ![](add_new_food.png)
 ---
 
-# 12. Developer Information
+## 12. Developer Information
 
 **Developer:** Denise P. Benig
 
