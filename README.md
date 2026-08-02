@@ -227,6 +227,7 @@ The `foods` table is the central table of the database. Each food belongs to one
 http://localhost/filipino-cookbook-api/public
 ```
 If your local folder named different, use the equivalent URL for that folder.
+
 ---
 
 ## 8. Authentication Instruction
