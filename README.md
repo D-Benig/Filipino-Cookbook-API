@@ -211,17 +211,13 @@ filipino_cookbook_api.sql
 - ingredients
 - food_ingredients
 
-**Database Relationship**
+### Database Relationships
 
-```text
-categories
-      |
-foods -------- origins
-   |
-food_ingredients
-   |
-ingredients
-```
+- `categories → foods`
+- `origins → foods`
+- `foods ↔ ingredients` through `food_ingredients`
+
+The `foods` table is the central table of the database. Each food belongs to one category and one origin. Since a food can contain multiple ingredients and an ingredient can be used in multiple foods, the `food_ingredients` table serves as the junction table that establishes the many-to-many relationship between the `foods` and `ingredients` tables.
 
 ---
 
