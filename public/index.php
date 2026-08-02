@@ -166,15 +166,45 @@ $app->get('/api/foods/{id}/ingredients', function (Request $request, Response $r
 $app->get('/api/foods/search/{name}', function (Request $request, Response $response, $args) use ($pdo) {
 
     $stmt = $pdo->prepare("
-        SELECT food_id, food_name
-        FROM foods
-        WHERE food_name LIKE ?
+        SELECT
+            f.food_id,
+            f.food_name,
+            c.category_name,
+            f.instructions
+        FROM foods f
+        JOIN categories c
+            ON f.category_id = c.category_id
+        WHERE f.food_name LIKE ?
     ");
-    $stmt->execute(["%" . $args['name'] . "%"]);
-    $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $response->getBody()->write(json_encode($results));
-    return $response;
+    $stmt->execute(["%" . $args['name'] . "%"]);
+    $foods = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Check if no matching food is found
+    if (empty($foods)) {
+        $response->getBody()->write(json_encode([
+            "status" => "error",
+            "message" => "Food not found"
+        ]));
+        return $response->withStatus(404);
+    }
+
+    // Get ingredients for each food
+    foreach ($foods as &$food) {
+        $stmt2 = $pdo->prepare("
+            SELECT i.ingredient_name
+            FROM food_ingredients fi
+            JOIN ingredients i
+                ON fi.ingredient_id = i.ingredient_id
+            WHERE fi.food_id = ?
+        ");
+
+        $stmt2->execute([$food['food_id']]);
+        $food['ingredients'] = $stmt2->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    $response->getBody()->write(json_encode($foods));
+    return $response->withHeader('Content-Type', 'application/json');
 
 })->add($authMiddleware);
 
